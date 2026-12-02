@@ -26,7 +26,7 @@ subtest 'construction' => sub {
     my ( $field, $value ) = @$bad;
     my $args = { host => 'idrac.example.org', username => 'root', password => 'calvin' };
     $args->{$field} = $value;
-    isa_ok( error_of { WWW::iDRAC->new( $args->%* ) }, 'WWW::iDRAC::Error::Validation', "$field required when missing" );
+    isa_ok( error_of { WWW::iDRAC->new( %$args ) }, 'WWW::iDRAC::Error::Validation', "$field required when missing" );
   }
   isa_ok( error_of { WWW::iDRAC->new( host => 'idrac.example.org', username => 'root' ) }, 'WWW::iDRAC::Error::Validation', 'the password is required' );
 };
