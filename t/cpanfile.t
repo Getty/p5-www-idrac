@@ -40,7 +40,6 @@ while ( my $line = <$fh> ) {
 close $fh;
 
 my @runtime = qw(
-    File::Temp
     HTTP::Message
     JSON::MaybeXS
     LWP::Protocol::https
@@ -53,7 +52,6 @@ my @runtime = qw(
 );
 
 my @test = qw(
-    Test::More
     URI
 );
 
