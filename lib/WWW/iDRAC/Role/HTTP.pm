@@ -9,7 +9,7 @@ use WWW::iDRAC::Error::API;
 use WWW::iDRAC::Error::Network;
 use Moo::Role;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 requires 'ua';
 

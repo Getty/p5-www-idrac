@@ -7,7 +7,7 @@ use warnings;
 use Exporter qw( import );
 use Scalar::Util qw( looks_like_number );
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 our @EXPORT_OK = qw( text number health_of state_of list_of );
 

@@ -7,7 +7,7 @@ use Time::Piece;
 use WWW::iDRAC::Util qw( text );
 use namespace::autoclean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 sub area { 'logs' }
 

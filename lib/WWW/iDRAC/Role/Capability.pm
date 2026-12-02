@@ -7,7 +7,7 @@ use WWW::iDRAC::Error::Unsupported;
 use WWW::iDRAC::Error::Validation;
 use Moo::Role;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 with 'WWW::iDRAC::Role::Area';
 

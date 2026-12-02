@@ -1,5 +1,7 @@
 Revision history for WWW-iDRAC
 
+{{$NEXT}}
+
 0.001     2026-12-02 22:38:26Z
     - Types::Standard, the distribution the type constraints come from, is a
       declared prerequisite; a fresh install loads the library instead of

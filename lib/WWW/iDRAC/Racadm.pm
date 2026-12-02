@@ -11,7 +11,7 @@ use WWW::iDRAC::Error::Validation;
 use WWW::iDRAC::Racadm::SSH;
 use namespace::autoclean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 =synopsis
 

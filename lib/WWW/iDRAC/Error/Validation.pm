@@ -5,6 +5,6 @@ package WWW::iDRAC::Error::Validation;
 use Moo;
 extends 'WWW::iDRAC::Error';
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 1;

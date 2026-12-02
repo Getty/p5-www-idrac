@@ -5,7 +5,7 @@ package WWW::iDRAC::Error::Network;
 use Moo;
 extends 'WWW::iDRAC::Error';
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 =description
 

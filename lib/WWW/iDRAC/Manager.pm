@@ -6,7 +6,7 @@ use Moo;
 use WWW::iDRAC::Util qw( health_of list_of text );
 use namespace::autoclean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 sub area { 'manager' }
 

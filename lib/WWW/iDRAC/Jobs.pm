@@ -7,7 +7,7 @@ use WWW::iDRAC::Error::Validation;
 use WWW::iDRAC::Util qw( number text );
 use namespace::autoclean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 sub area { 'jobs' }
 
