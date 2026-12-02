@@ -85,6 +85,8 @@ C<health>.
 
 =method fan_from
 
+Turns one fan entry of the thermal document into the hash of L</fans>, without I/O.
+
 =cut
 
 sub voltages {
@@ -106,6 +108,8 @@ sub voltage_from {
 One hash per voltage sensor: C<name>, C<volts>, C<health>.
 
 =method voltage_from
+
+Turns one voltage entry of the power document into the hash of L</voltages>, without I/O.
 
 =cut
 
@@ -137,6 +141,8 @@ C<capacity_watts>, C<input_volts>, C<output_watts>, C<health>.
 
 =method power_supply_from
 
+Turns one power supply entry of the power document into the hash of L</power_supplies>, without I/O.
+
 =cut
 
 sub probe_temperatures   { $_[0]->_document( Thermal => 'temperatures' ) }
@@ -146,11 +152,19 @@ sub probe_power_supplies { $_[0]->_document( Power   => 'power_supplies' ) }
 
 =method probe_temperatures
 
+Reads the thermal document behind L</temperatures>.
+
 =method probe_fans
+
+Reads the thermal document behind L</fans>.
 
 =method probe_voltages
 
+Reads the power document behind L</voltages>.
+
 =method probe_power_supplies
+
+Reads the power document behind L</power_supplies>.
 
 What L<WWW::iDRAC::Role::Area/supports> asks.
 

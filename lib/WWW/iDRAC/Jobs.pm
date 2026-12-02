@@ -169,11 +169,19 @@ sub probe_wait   { $_[0]->list }
 
 =method probe_list
 
+Reads the job queue, as L</list> does.
+
 =method probe_get
+
+Reads the job queue, which L</get> reads to find a job.
 
 =method probe_delete
 
+Reads the job queue, without deleting anything.
+
 =method probe_wait
+
+Reads the job queue, which L</wait> polls.
 
 What L<WWW::iDRAC::Role::Area/supports> asks: all four read the queue.
 

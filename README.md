@@ -5,6 +5,8 @@ sensors, logs, the controller itself, and, on iDRAC 7 and 8, BIOS attributes, th
 and virtual media. The methods are cut by what you want to know or do, not by protocol,
 and return plain hashes with fixed keys.
 
+Needs Perl 5.020 or newer (the `perl` line of `cpanfile`).
+
 ```perl
 use WWW::iDRAC;
 

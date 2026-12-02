@@ -301,13 +301,23 @@ sub probe_commit { $_[0]->_writable('commit') }
 
 =method probe_groups
 
+Reads the attribute groups, as L</groups> does.
+
 =method probe_group
+
+Reads one attribute group (C<BiosBootSettings>), as L</group> does.
 
 =method probe_get
 
+Reads one attribute (C<BiosBootSettings.BootMode>), as L</get> does.
+
 =method probe_set
 
+Checks that the BIOS offers an attribute that is not read-only, for L</set>.
+
 =method probe_commit
+
+Checks that the BIOS offers an attribute that is not read-only, for L</commit>.
 
 What L<WWW::iDRAC::Role::Area/supports> asks. The probes only read: C<set>
 and C<commit> are supported when the BIOS offers at least one attribute that

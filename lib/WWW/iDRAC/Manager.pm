@@ -128,9 +128,15 @@ sub probe_restart { $_[0]->reset_action }
 
 =method probe_info
 
+Reads the manager resource behind L</info>.
+
 =method probe_network
 
+Reads the network interface of the manager, as L</network> does.
+
 =method probe_restart
+
+Checks that the manager offers the reset action that L</restart> sends.
 
 What L<WWW::iDRAC::Role::Area/supports> asks.
 

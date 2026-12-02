@@ -97,6 +97,8 @@ C<speed_mhz>, C<health>.
 
 =method processor_from
 
+Turns one processor document into the hash of L</processors>, without I/O.
+
 =cut
 
 sub memory {
@@ -125,6 +127,8 @@ C<manufacturer>, C<part_number>, C<serial>, C<health>.
 
 =method memory_from
 
+Turns one memory module document into the hash of L</memory>, without I/O.
+
 =cut
 
 sub nics {
@@ -151,6 +155,8 @@ C<speed_mbps>, C<link_up>, C<health>.
 
 =method nic_from
 
+Turns one Ethernet interface document into the hash of L</nics>, without I/O.
+
 =cut
 
 sub probe_info       { $_[0]->resource( Systems => 'info' ) }
@@ -160,11 +166,19 @@ sub probe_nics       { $_[0]->linked_document( $_[0]->resource( Systems => 'nics
 
 =method probe_info
 
+Reads the system resource behind L</info>.
+
 =method probe_processors
+
+Reads the processor collection that the system links to, as L</processors> does.
 
 =method probe_memory
 
+Reads the memory collection that the system links to, as L</memory> does.
+
 =method probe_nics
+
+Reads the Ethernet interface collection that the system links to, as L</nics> does.
 
 What L<WWW::iDRAC::Role::Area/supports> asks.
 

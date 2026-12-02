@@ -75,9 +75,11 @@ has password => ( is => 'ro', isa => Str, required => 1 );
 
 =attr username
 
+Required. The user name for the SSH login.
+
 =attr password
 
-Required. Never part of a message, and the login password is never put on a
+Required. The password for the SSH login. Never part of a message, and the login password is never put on a
 command line of this machine: it goes to the SSH client through its terminal
 prompt. That holds for the login only. A password that is an argument of a
 racadm command, such as the one of a share in

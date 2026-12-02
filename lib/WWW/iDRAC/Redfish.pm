@@ -51,9 +51,13 @@ has password => ( is => 'ro', isa => Str, required => 1 );
 
 =attr username
 
+Required. The user name for the login, or for Basic authentication when
+L</session> is false.
+
 =attr password
 
-Required.
+Required. The password for the login, or for Basic authentication when
+L</session> is false.
 
 =cut
 

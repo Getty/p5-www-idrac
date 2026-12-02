@@ -224,17 +224,31 @@ sub probe_consumption { $_[0]->_power_document('consumption') }
 
 =method probe_state
 
+Reads the system resource that L</state> reads.
+
 =method probe_wait_for
+
+Reads the system resource that L</wait_for> reads.
 
 =method probe_on
 
+Checks that the system offers the reset action and the reset type that L</on> sends.
+
 =method probe_off
+
+Checks that the system offers the reset action and the gentle reset type that L</off> sends.
 
 =method probe_restart
 
+Checks that the system offers the reset action and the gentle reset type that L</restart> sends.
+
 =method probe_cycle
 
+Checks that the system offers the reset action and the reset type that L</cycle> sends.
+
 =method probe_consumption
+
+Reads the power document that L</consumption> reads.
 
 What L<WWW::iDRAC::Role::Area/supports> asks. C<probe_off> and
 C<probe_restart> answer for the gentle form.

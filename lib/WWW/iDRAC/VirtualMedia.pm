@@ -176,9 +176,15 @@ sub probe_disconnect { $_[0]->_licensed('disconnect') }
 
 =method probe_status
 
+Runs the reading command of L</status>.
+
 =method probe_connect
 
+Reads the virtual media configuration, for L</connect>.
+
 =method probe_disconnect
+
+Reads the virtual media configuration, for L</disconnect>.
 
 What L<WWW::iDRAC::Role::Area/supports> asks. C<status> only reads
 C<remoteimage -s>. C<connect> and C<disconnect> read the virtual media

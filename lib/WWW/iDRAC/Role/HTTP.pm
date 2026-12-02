@@ -33,10 +33,15 @@ The JSON encoder and decoder.
 
 =method api_error_class
 
+The class of the error for an answer with an error status,
+L<WWW::iDRAC::Error::API>. An asynchronous client overrides it with its own
+subclass.
+
 =method network_error_class
 
-The classes the errors are thrown as. An asynchronous client overrides them
-with its own subclasses.
+The class of the error for a failure to reach the controller,
+L<WWW::iDRAC::Error::Network>. An asynchronous client overrides it with its
+own subclass.
 
 =cut
 

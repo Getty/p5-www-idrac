@@ -131,9 +131,11 @@ has password => ( is => 'ro', isa => Maybe [Str] );
 
 =attr username
 
+Required. The user name for the Redfish login; an empty one is L<WWW::iDRAC::Error::Validation>.
+
 =attr password
 
-Required.
+Required. The password for the Redfish login; an empty one is L<WWW::iDRAC::Error::Validation>.
 
 =cut
 
@@ -222,10 +224,14 @@ has ssh_password => ( is => 'ro', isa => Maybe [Str] );
 
 =attr ssh_username
 
+The user name for the SSH login, when it is not L</username>. Give both or
+neither of C<ssh_username> and L</ssh_password>: one without the other is
+L<WWW::iDRAC::Error::Validation>.
+
 =attr ssh_password
 
-For the SSH login, when it is not the one of L</username> and L</password>.
-Give both or neither: one without the other is
+The password for the SSH login, when it is not L</password>. Give both or
+neither of L</ssh_username> and C<ssh_password>: one without the other is
 L<WWW::iDRAC::Error::Validation>.
 
 =cut

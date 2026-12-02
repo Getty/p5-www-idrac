@@ -52,23 +52,47 @@ has ssh_opts        => ( is => 'ro', isa => ArrayRef [Str], default => sub { [] 
 
 =attr host
 
+Required. The name or address of the controller, without a port.
+
 =attr port
+
+The SSH port, 22 by default.
 
 =attr username
 
+Required. The user name for the SSH login.
+
 =attr password
+
+Required. The password for the SSH login; it is replaced by C<***> in the
+message of a failed connection.
 
 =attr timeout
 
+Seconds the connection attempt and each command are given, 60 by default.
+
 =attr known_hosts
+
+A C<known_hosts> file to check the host key against; it is the only file
+looked at. Without it and without L</host_key> the default files of the SSH
+client are used.
 
 =attr host_key
 
+The host key to expect, the type and the base64 key like C<ssh-ed25519
+AAAA...>; it is pinned to L</host> and L</port> for this connection.
+
 =attr verify_host_key
+
+True by default: an unknown or changed host key ends the connection. False
+accepts any key.
 
 =attr ssh_opts
 
-As described at L<WWW::iDRAC::Racadm>.
+Further C<-o> options for the SSH client, each as C<Name=value>, empty by
+default; see L</options_from>.
+
+More on these attributes at L<WWW::iDRAC::Racadm>.
 
 =cut
 

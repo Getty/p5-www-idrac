@@ -180,9 +180,15 @@ sub probe_clear_sel { $_[0]->clear_action }
 
 =method probe_sel
 
+Reads the entry collection of the system event log, as L</sel> does.
+
 =method probe_lifecycle
 
+Reads the entry collection of the Lifecycle log, as L</lifecycle> does.
+
 =method probe_clear_sel
+
+Checks that the log service offers the action that L</clear_sel> sends.
 
 What L<WWW::iDRAC::Role::Area/supports> asks.
 
