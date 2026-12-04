@@ -1,0 +1,30 @@
+---
+claimed_at: 2026-12-04T09:11:30Z
+claimed_by: ct-1204
+class: standard
+completed: 2026-12-04T09:11:30Z
+created: 2026-12-04T08:44:45Z
+id: 10
+priority: high
+started: 2026-12-04T09:11:30Z
+status: done
+tags:
+- cpantesters
+- tests
+title: '0.001 CPAN Testers: t/55-bios job id on perls with 32-bit IV'
+updated: 2026-12-04T09:11:30Z
+---
+
+WWW::iDRAC 0.001 on CPAN Testers (2026-12-04): 6 FAIL, 78 PASS. One cause.
+
+t/55-bios.t dies after 3 tests with "racadm jobqueue create printed no job id (JID_...) for BIOS.Setup.1-1" (no plan). All six reports come from perls with a 4-byte IV: i686-linux, i686-linux-ld, i686-linux-quadmath, i686-linux-thread-multi (perl 5.24 to 5.44) and armv6l-linux 5.44; the i686-linux-64int smokers pass. A job id is JID_ plus a 12-digit number, beyond 2**31: something on the racadm path (regex with a numeric step, a sprintf %d, a numeric comparison, a fixture built with arithmetic) loses it on such a perl. Find the spot and keep job ids as strings end to end, in lib and in the fixtures; the test pins the behaviour without a 32-bit perl (for example with the value such a perl produces as input).
+
+Sample reports (GUID): 6584418a-eec7-11f1-a4de-b4fda0ae3297, 91d12d94-ef6b-11f1-b6fd-d74cd5d34454.
+
+Done: cause found and fixed where it lives, with a test that is red before; full suite green; Changes entry if lib changes.
+
+2026-12-04 08:51 WIP: cause found, not in lib. t/lib/FakeRacadm.pm builds the job id with arithmetic: sprintf 'JID_%012d', 900000000000 + $n (same for RID_). With a 4-byte IV, 900000000001 is beyond UV_MAX; %d turns it into -1, so the fake prints 'Commit JID = JID_-00000000001'. WWW::iDRAC::Bios::job_from reads /\b(JID_[0-9]+)\b/ and rightly finds no job id; commit throws 'printed no job id'. Same mechanism shown on this 64-bit perl with a value beyond 2**64: sprintf('%012d', 1e20) eq '-00000000001'. lib checked end to end: job ids are regex captures and eq comparisons only (Bios, Jobs, Racadm), the racadm sanitizer numbers its placeholders with a small counter, the recorded fixtures hold them as text. Fix goes into the fake (ids built as strings); no lib change, so no Changes entry.
+
+2026-12-04 08:55 WIP: fix in t/lib/FakeRacadm.pm (ids written as '9'.sprintf('%011d', n), no sum through %d); t/55-bios.t job_from also gets the text a 32-bit-IV perl printed (JID_-00000000001 -> no job id). No 32-bit perl here; proof by emulation (CORE::GLOBAL::sprintf shim mapping %d to a 32-bit IV, kept out of the repo): old fake -> t/55-bios.t dies exactly as in the reports ('printed no job id', line 98, exited 255 after 3); new fake -> 12/12 ok. Racadm tests (25,32,37,55,56,57,60,85) all pass under the emulation, so no second spot. Native prove -lr t: 27 files, 226 tests, PASS (90/92 live skipped). The new job_from assertion is green before too: lib was right, there is no lib behaviour that could be red. Commit with the release manager.
+
+2026-12-04 08:56 Committed on branch ct-1204: 1646fdc 'Build the fake's racadm job ids as strings (k10)' (t/lib/FakeRacadm.pm, t/55-bios.t). Pure test fix, no Changes entry: lib/ is unchanged and was right. Verified: prove -lr t 27 files / 226 tests PASS (90/92 live skipped), run by the release manager before the commit and by the worker. Under a 32-bit-IV emulation of sprintf %d, the old fake dies like the reports and the new one passes. The coordinator still has to confirm this with bin/smoke on a perl with a real 4-byte IV (i686, armv6l).
