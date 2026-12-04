@@ -178,12 +178,14 @@ sub _do_jobqueue {
   if ( $sub eq 'create' ) {
     my ( $fqdd, %opt ) = @arg;
     return "ERROR: RAC1022: The component is not valid.\n" unless ( $fqdd // '' ) eq 'BIOS.Setup.1-1';
-    my $n    = $self->{next_job}++;
-    my $id   = sprintf 'JID_%012d', 900000000000 + $n;
-    my $text = "RAC1024: Successfully scheduled a job.\nVerify the job status using \"racadm jobqueue view -i $id\" command.\nCommit JID = $id\n";
+    # the 12 digits are written, not added up: 900000000000 + $n is beyond an
+    # integer of 32 bits, and sprintf %d makes -1 of it on such a perl
+    my $digits = '9'.sprintf( '%011d', $self->{next_job}++ );
+    my $id     = 'JID_'.$digits;
+    my $text   = "RAC1024: Successfully scheduled a job.\nVerify the job status using \"racadm jobqueue view -i $id\" command.\nCommit JID = $id\n";
     push @{ $self->{jobs} }, { id => $id, name => 'ConfigBIOS:'.$fqdd, status => 'Scheduled', start => 'TIME_NOW', message => 'JCP001: Task successfully scheduled.', percent => 0 };
     if ( ( $opt{'-r'} // 'none' ) ne 'none' ) {
-      my $rid = sprintf 'RID_%012d', 900000000000 + $n;
+      my $rid = 'RID_'.$digits;
       push @{ $self->{jobs} }, { id => $rid, name => 'Reboot', status => 'Scheduled', start => 'TIME_NOW', message => 'JCP001: Task successfully scheduled.', percent => 0 };
       $text .= "Reboot JID = $rid\n";
     }

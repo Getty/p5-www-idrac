@@ -160,6 +160,9 @@ subtest 'job_from' => sub {
   is_deeply( WWW::iDRAC::Bios->job_from( "RAC1024: Successfully scheduled a job.\nCommit JID = JID_123456789012\nReboot JID = RID_123456789013\n", 'BIOS.Setup.1-1' ),
     { job_id => 'JID_123456789012', reboot_job_id => 'RID_123456789013', fqdd => 'BIOS.Setup.1-1' }, 'both' );
   is_deeply( WWW::iDRAC::Bios->job_from( "nothing\n", 'F' ), { job_id => undef, reboot_job_id => undef, fqdd => 'F' }, 'none' );
+  # what the fake printed on a perl with a 32-bit integer while it added the
+  # id up: sprintf %d made -1 of 900000000001. No job id, and no number taken
+  is_deeply( WWW::iDRAC::Bios->job_from( "Commit JID = JID_-00000000001\nReboot JID = RID_-00000000001\n", 'F' ), { job_id => undef, reboot_job_id => undef, fqdd => 'F' }, 'an id that lost its digits is none' );
 };
 
 subtest 'supports' => sub {
